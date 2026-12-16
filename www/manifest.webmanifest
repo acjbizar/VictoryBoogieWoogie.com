@@ -1,0 +1,19 @@
+{
+  "$schema": "https:\/\/json.schemastore.org\/web-manifest-combined.json",
+  "lang": "nl",
+  "dir": "ltr",
+  "name": "Victory Boogie Woogie .com",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "https://victoryboogiewoogie.com/apple-touch-icon-precomposed.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ],
+  "start_url": ".",
+  "scope": "/",
+  "id": "https://victoryboogiewoogie.com/",
+  "theme_color": "white",
+  "background_color": "black"
+}
