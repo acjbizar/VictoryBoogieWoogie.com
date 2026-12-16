@@ -1,8 +1,10 @@
 {
   "$schema": "https:\/\/json.schemastore.org\/web-manifest-combined.json",
-  "lang": "nl",
+  "lang": "en",
   "dir": "ltr",
   "name": "Victory Boogie Woogie .com",
+  "short_name": "Boogie Woogie",
+  "description": "Victory Boogie Woogie .com by Alexander Christiaan Jacob, 2013. Audience Award winner of the Elegant Algorithms contest by SETUP.",
   "display": "standalone",
   "icons": [
     {
@@ -14,6 +16,6 @@
   "start_url": ".",
   "scope": "/",
   "id": "https://victoryboogiewoogie.com/",
-  "theme_color": "white",
-  "background_color": "black"
+  "theme_color": "#ffffff",
+  "background_color": "#fdf6ee"
 }
