@@ -1,7 +1,10 @@
 <?php
 
 // Include the core code.
-require_once 'core.php';
+require_once __DIR__ . '/core.php';
+
+// Each request represents a new composition.
+header('Cache-Control: no-store');
 
 // Call the SVG object and set properties. The content will be the victory composition.
 $svg = new ScalableVectorGraphic;

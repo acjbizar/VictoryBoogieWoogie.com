@@ -17,23 +17,29 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://victoryboogiewoogie.com/">
     <title>Victory Boogie Woogie .com</title>
-    <link rel="alternate" href="https://victoryboogiewoogie.com/index.svg" type="image/svg">
+    <link rel="alternate" href="https://victoryboogiewoogie.com/index.svg" type="image/svg+xml">
     <link rel="apple-touch-icon-precomposed" href="https://victoryboogiewoogie.com/apple-touch-icon-precomposed.png">
     <link rel="author" href="https://alexanderchristiaanjacob.com/" title="Alexander Christiaan Jacob">
     <link rel="canonical" href="https://victoryboogiewoogie.com/">
     <link rel="help" href="https://github.com/acjbizar/VictoryBoogieWoogie.com">
     <link rel="manifest" href="https://victoryboogiewoogie.com/manifest.json">
     <style>
-        *{border:0;border-radius:0;list-style:none;margin:0;outline:0;padding:0;text-decoration:none}
+        *{border:0;border-radius:0;list-style:none;margin:0;padding:0;text-decoration:none}
 
         figure,main{display:block}
+        #artwork{appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;display:block;position:relative;width:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+        #artwork:focus{outline:2px solid #fff;outline-offset:-4px;box-shadow:inset 0 0 0 6px #000}
+        #artwork:focus::after{border:2px solid #000;box-shadow:inset 0 0 0 2px #fff;content:'';inset:2px;pointer-events:none;position:absolute}
+        #artwork:focus:not(:focus-visible){outline:none;box-shadow:none}
+        #artwork:focus:not(:focus-visible)::after{display:none}
         figure{background:#fff;box-shadow:2px 2px 8px rgba(0,0,0,.75);overflow:hidden;width:100%}
         html{align-content:center;color:#666;display:grid;font:normal 100%/1.5 Helvetica,Arial,serif;height:100%}
         img{height:512px;vertical-align:bottom;width:100%}
         main{background:#eeebe4;border:12px solid #fcf3ea;box-shadow:inset 2px 2px 12px rgba(0,0,0,.5),12px 12px 24px -2px rgba(0,0,0,.5),-12px -12px 48px -2px rgba(255,255,255,1);margin:3em auto;padding:64px;width:512px}
-        p{left:2em;position:absolute;text-shadow:0 .0625em .0625em rgba(0,0,0,.125);top:1.5em;z-index:999}
+        #instruction{left:2em;position:absolute;text-shadow:0 .0625em .0625em rgba(0,0,0,.125);top:1.5em;z-index:999}
+        #status:not(:empty){background:#fff;bottom:1em;color:#333;left:1em;padding:.5em;position:fixed;right:1em;text-align:center;z-index:999}
 
-        html:not(:hover) p{display:none}
+        html:not(:hover):not(:focus-within) #instruction{display:none}
 
         main{
             -moz-transform:scale(.75) rotate(45deg);
@@ -60,9 +66,15 @@
             filter: progid:DXImageTransform.Microsoft.gradient( startColorstr=\'#fdf6ee\', endColorstr=\'#9e9681\',GradientType=1 );
         }
 
-        @media (max-width:40em) or (max-height:40em){
+        @media (max-width:40em), (max-height:40em){
             img{height:256px}
             main{box-shadow:inset 1px 1px 6px rgba(0,0,0,.5),6px 6px 12px -1px rgba(0,0,0,.5),-6px -6px 24px -1px rgba(255,255,255,1);border-width:6px;padding:32px;width:256px}
+        }
+
+        @media (max-width:23em), (max-height:23em){
+            img{height:min(256px,70vmin)}
+            main{border-width:min(6px,1.640625vmin);margin:0 auto;padding:min(32px,8.75vmin);width:min(256px,70vmin)}
+            #instruction{left:1em;right:1em;top:.5em}
         }
 
         @media print{
@@ -70,19 +82,9 @@
         }
 
     </style>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-36569769-9"></script>
-    <script>
-        "use strict";
-
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'UA-36569769-9');
-    </script>
     <script type="application/ld+json">
         {
-            "@context": "http://schema.org",
+            "@context": "https://schema.org",
             "@type": "VisualArtwork",
             "name": "Victory Boogie Woogie .com",
             "image": "https://victoryboogiewoogie.com/apple-touch-icon-precomposed.png",
@@ -97,23 +99,58 @@
             ],
             "artform": "website",
             "accessModeSufficient": "visual",
-            "interactivityType": "mixed"
+            "interactivityType": "mixed",
+            "dateCreated": "2013"
         }
     </script>
 </head>
 <body>
-<p>Klik op het canvas voor een nieuwe compositie&hellip;</p>
-<main><figure><img alt="" id="victory" src="index.svg.php"></figure></main>
+<p id="instruction" lang="nl">Klik op het canvas voor een nieuwe compositie&hellip;</p>
+<main><figure><button id="artwork" type="button" aria-label="Generate a new composition" disabled><img alt="" id="victory" src="index.svg.php"></button></figure></main>
+<p id="status" role="status"></p>
 <script>
+    (function () {
+        "use strict";
 
-    "use strict";
+        var button = document.getElementById("artwork");
+        var current = document.getElementById("victory");
+        var status = document.getElementById("status");
+        var generation = 0;
 
-    var v = document.getElementById('victory');
+        function initialError() {
+            if (generation === 0) {
+                status.textContent = "The composition could not be loaded. Try again.";
+            }
+        }
 
-    v.onclick = function(){
-        v.src = 'index.svg.php?' + Math.random();
-    }
+        current.addEventListener("error", initialError, false);
+        if (current.complete && !current.naturalWidth) { initialError(); }
 
+        button.disabled = false;
+        button.onclick = function () {
+            var token = ++generation;
+            var next = new Image();
+            next.id = "victory";
+            next.alt = "";
+            button.setAttribute("aria-busy", "true");
+            status.textContent = "";
+
+            next.onload = function () {
+                if (token !== generation) { return; }
+                current.parentNode.replaceChild(next, current);
+                current = next;
+                button.removeAttribute("aria-busy");
+            };
+
+            next.onerror = function () {
+                if (token !== generation) { return; }
+                status.textContent = "The composition could not be loaded. Try again.";
+                button.removeAttribute("aria-busy");
+            };
+
+            next.src = "index.svg.php?" + Math.random();
+        };
+    }());
 </script>
 </body>
 </html>

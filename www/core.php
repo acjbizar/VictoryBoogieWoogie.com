@@ -45,7 +45,7 @@ function draw_victory()
     $g = 0;
 
     // Set the color filter to an empty array.
-    $filters = array();
+    $filter = array();
 
     foreach($stripes as $stripe)
     {
@@ -88,6 +88,8 @@ function draw_victory()
         }
     }
 
+    // The historical mt_rand(1.8, 2.2) bounds were coerced to integers 1 and 2.
+    // Preserve this distribution explicitly for current PHP versions.
     // Draw a rectangle for every block in the grid.
     foreach($grid as $field)
     {
@@ -113,11 +115,11 @@ function draw_victory()
             if(random_float() > .5)
             {
                 $rect->width = $field[2] - $field[0];
-                $rect->height = round(($field[3] - $field[1]) / mt_rand(1.8, 2.2));
+                $rect->height = round(($field[3] - $field[1]) / mt_rand(1, 2));
             }
             else
             {
-                $rect->width = round(($field[2] - $field[0]) / mt_rand(1.8, 2.2));
+                $rect->width = round(($field[2] - $field[0]) / mt_rand(1, 2));
                 $rect->height = $field[3] - $field[1];
             }
 
@@ -284,6 +286,12 @@ abstract class aThing
 // The rectangle object.
 class Rect extends aThing
 {
+    public $fill = FALSE;
+    public $height = FALSE;
+    public $width = FALSE;
+    public $x = FALSE;
+    public $y = FALSE;
+
     // ACJ 24-1-2013
     // Make sure the object is converted to a string in XML format when echoed.
     public function __toString()
@@ -304,6 +312,8 @@ class Rect extends aThing
 // The SVG (Scalable Vector Graphics) object. A vector format defined in XML.
 class ScalableVectorGraphic extends aThing
 {
+    public $width = FALSE;
+    public $height = FALSE;
     public $content = '';
     public $version = '1.1';
 
